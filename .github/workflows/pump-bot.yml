@@ -37,6 +37,12 @@ jobs:
           MIN_MCAP_USD: ${{ vars.MIN_MCAP_USD || '0' }}
           POLL_SEC: ${{ vars.POLL_SEC || '30' }}
           MAX_AGE_DAYS: ${{ vars.MAX_AGE_DAYS || '3' }}
+          NEW_MAX_AGE_MIN: ${{ vars.NEW_MAX_AGE_MIN || '30' }}
+          NEW_MIN_PROGRESS: ${{ vars.NEW_MIN_PROGRESS || '10' }}
+          NEW_MAX_PROGRESS: ${{ vars.NEW_MAX_PROGRESS || '50' }}
+          NEW_MIN_TX_5M: ${{ vars.NEW_MIN_TX_5M || '15' }}
+          NEW_MIN_PRICE_UP_5M: ${{ vars.NEW_MIN_PRICE_UP_5M || '5' }}
+          NEW_MIN_BUY_RATIO: ${{ vars.NEW_MIN_BUY_RATIO || '0.6' }}
           MAX_RUNTIME_SEC: "270"
           SEND_STARTUP: ${{ github.event_name == 'workflow_dispatch' }}
         run: python bot.py
