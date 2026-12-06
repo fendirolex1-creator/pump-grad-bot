@@ -37,6 +37,7 @@ jobs:
           MIN_MCAP_USD: ${{ vars.MIN_MCAP_USD || '0' }}
           POLL_SEC: ${{ vars.POLL_SEC || '20' }}
           MAX_RUNTIME_SEC: "270"
+          SEND_STARTUP: ${{ github.event_name == 'workflow_dispatch' }}
         run: python bot.py
 
       - uses: actions/cache/save@v4
