@@ -1,0 +1,46 @@
+name: pump-grad-bot
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # startar var 5:e min, varje körning loopar ~4,5 min
+  workflow_dispatch:
+
+concurrency:
+  group: pump-grad-bot
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      # Återställ state (vilka coins som redan larmats) från förra körningen
+      - uses: actions/cache/restore@v4
+        with:
+          path: state.json
+          key: pump-state-${{ github.run_id }}
+          restore-keys: pump-state-
+
+      - name: Kör botten
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MIN_PROGRESS: ${{ vars.MIN_PROGRESS || '94' }}
+          MIN_MCAP_USD: ${{ vars.MIN_MCAP_USD || '0' }}
+          POLL_SEC: ${{ vars.POLL_SEC || '20' }}
+          MAX_RUNTIME_SEC: "270"
+        run: python bot.py
+
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: state.json
+          key: pump-state-${{ github.run_id }}
