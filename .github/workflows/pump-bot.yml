@@ -35,7 +35,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           MIN_PROGRESS: ${{ vars.MIN_PROGRESS || '94' }}
           MIN_MCAP_USD: ${{ vars.MIN_MCAP_USD || '0' }}
-          POLL_SEC: ${{ vars.POLL_SEC || '20' }}
+          POLL_SEC: ${{ vars.POLL_SEC || '30' }}
           MAX_RUNTIME_SEC: "270"
           SEND_STARTUP: ${{ github.event_name == 'workflow_dispatch' }}
         run: python bot.py
